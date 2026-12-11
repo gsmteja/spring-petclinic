@@ -16,7 +16,7 @@ pipeline {
         stage('Validate Branch') {
             steps {
                 script {
-                    if (env.BRANCH_NAME != 'Relase_branch') {
+                    if (env.BRANCH_NAME != 'release_branch') {
                         error("Pipeline runs only for release_branch")
                     }
                 }
@@ -51,8 +51,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh """
-                docker build \
-                -t ${ECR_REPOSITORY}:${IMAGE_TAG} .
+                docker build -t ${ECR_REPOSITORY}:${IMAGE_TAG} .
                 """
             }
         }
@@ -65,4 +64,27 @@ pipeline {
                 docker login \
                 --username AWS \
                 --password-stdin \
+                ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com
+                """
+            }
+        }
+
+        stage('Tag Docker Image') {
+            steps {
+                sh """
+                docker tag ${ECR_REPOSITORY}:${IMAGE_TAG} \
+                ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}:${IMAGE_TAG}
+                """
+            }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                sh """
+                docker push ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}:${IMAGE_TAG}
+                """
+            }
+        }
+    }
+}
                 
