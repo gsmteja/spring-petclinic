@@ -13,16 +13,6 @@ pipeline {
 
     stages {
 
-        stage('Validate Branch') {
-            steps {
-                script {
-                    if (env.BRANCH_NAME != 'release_branch') {
-                        error("Pipeline runs only for release_branch")
-                    }
-                }
-            }
-        }
-
         stage('Checkout') {
             steps {
                 checkout scm
