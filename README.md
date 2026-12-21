@@ -93,7 +93,6 @@ Users
 - Fixed security group connectivity problems
 - Troubleshot Kubernetes service exposure
 - Solved image versioning and deployment update issues
-- Debugged Thymeleaf template rendering behavior
 
 ## Author
 
